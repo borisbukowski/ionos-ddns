@@ -1,0 +1,12 @@
+# /etc/systemd/system/ionos-ddns.service
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/ionos-ddns.env
+ExecStart=/usr/local/bin/ddns -zone example.com -hosts home.example.com
+
+# /etc/systemd/system/ionos-ddns.timer
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+[Install]
+WantedBy=timers.target
